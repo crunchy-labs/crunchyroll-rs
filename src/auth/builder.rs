@@ -100,19 +100,11 @@ impl Default for CrunchyrollBuilder {
 }
 
 impl CrunchyrollBuilder {
-    /// The basic auth token of the android tv app. It is valid for
-    /// [`DevicePlatform::TvAndroid`]; pass it via [`CrunchyrollBuilder::platform`] to use the
-    /// android tv platform.
-    ///
-    /// Crunchyroll rotates basic auth tokens from time to time; this constant is kept
-    /// semi up-to-date by this crate, tokens are only removed if either the old token was invalidated
-    /// or a regular update was made, so it may become invalid for a short period until a new version
-    /// is released. Hence, it's strongly recommended that you provide your own credentials, for example
-    /// via [`CrunchyrollBuilder::platform`] and
-    /// [`crate::auth::platform_credentials::get_platform_credentials`] (with some sort of caching!).
     #[rustfmt::skip] // for scripts that fetch this
+    #[deprecated(since = "0.20.1", note = "Use `auth::platform_credentials::get_platform_credentials()` instead")]
     pub const ANDROID_TV_BASIC_AUTH_TOKEN: &'static str = "c3pybGY4eHJsd2dlMjJteW0xemc6RzBJRHB6aFN3SUNiVFlEaVMyZEdNd2ljVHc4ZVVNSTA=";
     #[rustfmt::skip] // for scripts that fetch this
+    #[deprecated(since = "0.20.1", note = "Use `auth::platform_credentials::get_platform_credentials()` instead")]
     pub const ANDROID_TV_USER_AGENT: &'static str = "Crunchyroll/ANDROIDTV/3.81.0_22375 (Android 13.0; en-US; TCL-S5400AF Build/TP1A.220624.014)";
     #[rustfmt::skip] // for scripts that may fetch this
     pub const WEB_BASIC_AUTH_TOKEN: &'static str = "bm9haWhkZXZtXzZpeWcwYThsMHE6";
@@ -180,10 +172,8 @@ impl CrunchyrollBuilder {
     /// ([`CrunchyrollBuilder::WEB_BASIC_AUTH_TOKEN`]) and user agent
     /// ([`CrunchyrollBuilder::WEB_CHROME_USER_AGENT`]) are bundled with the library. If you use
     /// another platform (e.g. [`DevicePlatform::TvAndroid`]), you have to pass its credentials
-    /// here. Crunchyroll rotates basic auth tokens from time to time, espcially those for mobile
-    /// platforms. The bundled android tv and phone credentials are ones are kept up to date via a
-    /// scheduled action, but may still become invalid between releases. Thus, it's recommended that
-    /// you fetch the credentials yourself with either
+    /// here. Crunchyroll rotates basic auth tokens from time to time, especially those for mobile
+    /// platforms. Thus, it's recommended that you fetch the credentials yourself with
     /// [`crate::auth::platform_credentials::get_platform_credentials`] and some sort of caching(!)
     /// or implement it completely yourself.
     ///
